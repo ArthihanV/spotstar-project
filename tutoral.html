@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tuto</title>
+    <style>
+        body{
+            background-color: #ffffff;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0px;
+        }
+        .navbar {
+            display: flex;
+            padding: 10px;
+            background-color: #333;
+            color: white;
+        }
+        .container {
+            
+            padding: 10px;
+        }
+        .book-det {
+            padding: 15px;
+            background-color: #000000;
+            color: white;
+            border-radius: 5px;
+            margin: 30px;
+            width: 20%;
+            display: inline-block;
+            vertical-align: top;
+        }
+        .book-det h1 {
+            color:#0084db; ;
+            
+        }
+        .book-det button {
+            background-color: #0084db;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+        .plusbut {
+            position: fixed;
+            bottom: 20px;
+            right: 60px;
+            background-color: #0084db;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            cursor: pointer;
+            border-radius: 50%;
+            font-size: 28px;
+        }
+        .book-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.5); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            display: none;
+        }
+        .book-popup {
+            background-color: #b81b1b;
+            padding: 20px;
+            border-radius: 5px;
+            width: 900px;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            display: none;
+        }
+        .book-popup h1 {
+            color: #0084db;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .book-popup .button-row {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            gap: 20px;
+            
+            margin-top: 20px;
+            
+        }
+        .book-popup .button-row button {
+            width: 200px;
+            margin: 0;
+            
+        }
+        .book-popup input, .book-popup textarea {
+            width: 70%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-left: 100px;
+            border: none;
+            border-bottom: 4px solid #0084db;
+        }
+        .book-popup  textarea{
+            border: 4px solid #0084db;
+            padding-bottom: 50px;
+        }
+        .book-popup button {
+            background-color: #0084db;
+            color: white;
+            border: none;
+            width: 30%;
+            padding:20px;
+            height: 50px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: nowrap;
+        
+        }
+        .book-popup input:focus, .book-popup textarea:focus {
+            outline: none;
+        }
+        
+    </style>
+</head>   
+<body>
+    <div class="navbar" style="background-color: #333; color: white; padding: 10px;">
+        <h1>Popup application</h1>
+    </div>
+    <div class="container">
+        <div class="book-det">
+            <h1>Harry pottor</h1>
+            <h2>harry</h2>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque cupiditate dignissimos harum nesciunt quisquam! Quo vero ex ea, est deserunt quidem molestias mollitia porro qui dolor, soluta voluptatum libero velit.</p>
+            <button onclick="dele(event)">delete</button>
+        </div>
+        
+    </div>
+
+    <button onclick="newbook()" class="plusbut">+</button>
+    <div id="newbook" class="book-layer">
+        <div class="book-popup">
+            <h1>New Book</h1>
+            <input type="text" placeholder="Book Name" id="bookname"  required>
+            <input type="text" placeholder="Author Name" id="authorname" required>
+            <textarea id="description" placeholder="Description"  required></textarea>
+            <div class="button-row">
+            <button onclick="addbook()" >Add Book</button>
+            <button onclick="cancel()">cancel</button>
+            </div>
+        </div>
+    </div>
+    <script>
+    function newbook(){
+       var bookpop= document.querySelector(".book-popup");
+       var booklay=document.querySelector('.book-layer');
+       bookpop.style.display='flex';
+       booklay.style.display='flex';
+    }
+    function cancel(){
+        bookpop= document.querySelector(".book-popup");
+        booklay=document.querySelector('.book-layer');
+        bookpop.style.display='none';
+        booklay.style.display='none';
+    }
+
+        var bookpop= document.querySelector(".book-popup");
+        var booklay=document.querySelector('.book-layer');
+        var bookname=document.querySelector('#bookname')
+        var authorname=document.querySelector('#authorname')
+        var description=document.querySelector('#description')
+        var container=document.querySelector('.container');
+    function addbook(){
+        bookpop.style.display='none';
+        booklay.style.display='none';
+        
+        var div=document.createElement("div");
+        div.setAttribute("class","book-det");
+        div.innerHTML=`<h1>${bookname.value}</h1><h2>${authorname.value}</h2><p>${description.value}</p><button onclick='dele(event)'>delete</button>`
+        
+        container.append(div)
+    }
+    function dele(event){
+        event.target.parentElement.remove()
+    }
+    </script>
+</body>
+</html>

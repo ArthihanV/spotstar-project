@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up - MyApp</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="form-container">
+    <div class="form-header">
+      <img src="assets/logo.png" alt="Logo" class="logo" />
+      <h1 class="app-name">SPOTSTAR-SIGNUP</h1>
+      
+    </div>
+    <form>
+      <input type="text" placeholder="First Name" required />
+      <input type="text" placeholder="Last Name" required />
+      <input type="tel" placeholder="Phone Number" required />
+      <input type="email" placeholder="Email ID" required />
+      <input type="password" placeholder="Password" required />
+      <input type="password" placeholder="Confirm Password" required />
+      <label style="color: black;"><input type="checkbox" required  /> I accept the terms & conditions</label>
+      <div class="button-group">
+        
+        <button type="submit" onclick="window.location.href='index.html'" style="background-color: red;" >Cancel</button>
+        
+        <button type="submit" onclick="window.location.href='signup-otp.html'" >next</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/script.js"></script>
+
+</body>
+</html>

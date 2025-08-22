@@ -1,0 +1,101 @@
+<!-- movies.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotstar Movies</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="./js/script.js"></script>
+</head>
+<body>
+  <div class="form-header">
+    <img src="assets/logo.png" class="logo" alt="logo" />
+    <span class="app-name">SPOTSTAR-MOVIES</span>
+  </div>
+
+  <!-- Language Dropdown -->
+  <div style="margin: 20px">
+    <label for="language">Choose Language: </label>
+    <select id="language" onchange="navigateLanguage()">
+      <option value="">Select</option>
+      <option value="tamil.html">Tamil</option>
+      <option value="english.html">English</option>
+      <option value="telugu.html">Telugu</option>
+    </select>
+  </div>
+
+  <!-- Recently Added Section -->
+  
+    <h2 style="margin-left: 60px;">Recently Added</h2>
+    <div class="movie-image-row" >
+      <div class="movie-det">
+        <img src="https://www.updatenews360.com/english/wp-content/uploads/2022/02/Untitled-3-3-1024x576.jpg" onclick="location.href='mahaan.html'" class="movie-poster" /> <br>
+        <h4 class="movie-det-text" >movie  : Mahaan</h4>
+        <h4 class="movie-det-text">Rating : 7.1</h4>
+      </div>
+
+      <div class="movie-det">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXWvH_WV_LqhVRKn-WaVgh4yUGkaqM0rdnTw&s" onclick="location.href='yennaiarindal.html'" class="movie-poster" />
+        <h4 class="movie-det-text" >movie  : Yennaiarindal</h4>
+        <h4 class="movie-det-text">Rating : 7.1</h4>
+      </div>
+
+      <div class="movie-det">
+        <img src="https://www.livemint.com/lm-img/img/2023/10/12/600x338/leo_1695203139927_1697097755570.jpg" onclick="location.href='leo.html'" class="movie-poster" />
+        <h4 class="movie-det-text" >movie  : Leo</h4>
+        <h4 class="movie-det-text">Rating : 7.1</h4>
+      </div>
+
+      <div class="movie-det">
+      <img src="https://i.ytimg.com/vi/jK_23opzlrE/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLB-EJHeq5eHNrQRoF4AqR2InjKQdA" onclick="location.href='lovetoday.html'" class="movie-poster" />
+      <h4 class="movie-det-text" >movie  : Love Today</h4>
+      <h4 class="movie-det-text">Rating : 7.1</h4>
+    </div>
+
+      <div class="movie-det">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSw8_pYkNDNRMl9fpbLxD6YeIApUq-sk8xP3w&s" onclick="location.href='pathuthala.html'" class="movie-poster" />
+        <h4 class="movie-det-text" >movie  : Pathuthala</h4>
+        <h4 class="movie-det-text">Rating : 7.1</h4>
+      </div>
+
+      <div class="movie-det">
+        <img src="https://static.moviecrow.com/gallery/20220727/202489-thiru.jpg" onclick="location.href='thiruchitrambalam.html'" class="movie-poster" />
+        <h4 class="movie-det-text" >movie  : Thiruchitrambalam</h4>
+        <h4 class="movie-det-text">Rating : 7.1</h4>
+      </div>
+
+      <div class="movie-det">
+        <img src="https://venkatarangan.com/wp-content/uploads/2024/07/indian2-cover.jpg" onclick="location.href='indian2.html'" class="movie-poster" />
+        <h4 class="movie-det-text" >movie  : Indian2</h4>
+        <h4 class="movie-det-text">Rating : 7.1</h4>
+      </div>
+
+      <div class="movie-det">
+        <img src="https://assetscdn1.paytm.com/images/cinema/coolie-b2cd1180-15f5-11f0-afe9-91710f201788.jpg?format=webp&imwidth=686" onclick="location.href='coolie.html'" class="movie-poster" />
+        <h4 class="movie-det-text" >movie  :  coolie</h4>
+        <h4 class="movie-det-text">Rating : 7.1</h4>
+      </div>
+
+      <div class="movie-det">
+        <img src="https://cdn.123telugu.com/content/wp-content/uploads/2025/06/Thug-Life-6.jpg" onclick="location.href='thuglife.html'" class="movie-poster" />
+        <h4 class="movie-det-text" >movie  : Thuglife</h4>
+        <h4 class="movie-det-text">Rating : 7.1</h4>
+      </div>
+    
+     </div>
+
+  <div class="back-arrow">
+    <a href="home.html">&#8592;</a>
+  </div>
+
+  <script>
+    function navigateLanguage() {
+      const langPage = document.getElementById("language").value;
+      if (langPage) {
+        window.location.href = langPage;
+      }
+    }
+  </script>
+</body>
+</html>
